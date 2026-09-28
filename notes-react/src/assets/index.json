@@ -1,6 +1,21 @@
 {
   "subjects": [
     {
+      "name": "Álgebra I",
+      "grade": 2,
+      "semester": "anual",
+      "study" : "math",
+      "notes": [
+        {
+          "title" : "Apuntes de anillos (en proceso)",
+          "description" : "Apuntes de teoría de anillos, en proceso de elaboración",
+          "pdfPath" : "4Carrera\\ALG1\\Anillos\\apuntesAnillos.pdf",
+          "language" : "es",
+          "type" : "theory"
+        }
+      ]
+    },
+    {
       "name" : "Sistemas Operativos",
       "grade" : 3,
       "semester" : 2,
