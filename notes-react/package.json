@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:data && tsc -b && vite build",
+    "build": "npm run validate:data && tsc -b && vite build && npm run copy:pdfs",
     "validate:data": "node scripts/validate-data.mjs",
+    "copy:pdfs": "node scripts/copy-pdfs.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
