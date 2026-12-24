@@ -1,54 +1,70 @@
+import { noteTypeDict, studyDict } from "./dictionaries";
+
+const pdfVersion = Date.now();
+
 export type NoteProps = {
-    title : string,
-    description : string,
-    pdfPath : string,
-    language : "es" | "en",
-    type: "theory" | "exercises",
-}
-
-export const noteTypeDict = {
-    "theory" : "Teoría",
-    "exercises" : "Ejercicios",
-    "memory" : "Memoria"
-}
-
-function Note({props} : {props : NoteProps}) {
-    return (
-        <li
-        className={noteTypeDict[props.type] ? props.type : "other"}>
-            <a
-            href={`${props.pdfPath}?v=${Date.now()}`}
-            title={props.description}
-            lang={props.language}>
-                {props.title}
-            </a>
-        </li>
-    );
-}
+  title: string;
+  description: string;
+  pdfPath: string;
+  language: "es" | "en";
+  type: "theory" | "exercises" | "memory";
+};
 
 export type SubjectProps = {
-    name : string,
-    grade : 1 | 2 | 3 | 4 | 5 | 6 | "other",
-    semester : 1 | 2 | "anual",
-    study : "math" | "software",
-    notes : Array<NoteProps>
-}
+  name: string;
+  grade: 1 | 2 | 3 | 4 | 5 | 6 | "other";
+  semester: 1 | 2 | "anual";
+  study: "math" | "software";
+  notes: NoteProps[];
+};
 
-export const studyDict = {
-    "math" : "Matemáticas",
-    "software" : "Informática"
-}
-
-export default function Subject({props, notesFilter}: {props: SubjectProps, notesFilter : (n : NoteProps) => boolean}) {
-    const filteredNotes = props.notes.filter(notesFilter);
-    return ( filteredNotes.length === 0 ? null :
-        <section className={studyDict[props.study] ? props.study : "other"}>
-            <h2>{props.name}</h2>
-            <ul>
-                {filteredNotes.map((noteProps) => {
-                    return <Note key={noteProps.pdfPath} props={noteProps}/>
-                })}
-            </ul>
-        </section>
-    );
+export default function Subject({ props }: { props: SubjectProps }) {
+  return (
+    <section className={`subject ${props.study}`}>
+      <div className="subject-heading">
+        <div>
+          <p className="subject-meta">
+            <span>{studyDict[props.study] || props.study}</span>
+            <span>
+              {props.grade === "other"
+                ? "Otros cursos"
+                : `${props.grade}º curso`}
+            </span>
+            <span>
+              {props.semester === "anual"
+                ? "Anual"
+                : `${props.semester}.º semestre`}
+            </span>
+          </p>
+          <h3>{props.name}</h3>
+        </div>
+        <span className="subject-count">
+          {props.notes.length}{" "}
+          {props.notes.length === 1 ? "archivo" : "archivos"}
+        </span>
+      </div>
+      <ul className="notes-list">
+        {props.notes.map((note) => (
+          <li key={note.pdfPath}>
+            <a
+              href={`${note.pdfPath}?v=${pdfVersion}`}
+              title={note.description}
+              lang={note.language}
+            >
+              <span className="note-name">
+                {note.title}
+                <span className="note-type">
+                  {noteTypeDict[note.type] || note.type}
+                  {note.language === "en" ? " · English" : ""}
+                </span>
+              </span>
+              <span className="open-note" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
